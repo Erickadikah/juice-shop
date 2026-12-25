@@ -28,9 +28,9 @@
     "url": "https://github.com/juice-shop/juice-shop.git"
   },
   "license": "MIT",
-  "author": "Björn Kimminich <bjoern.kimminich@owasp.org> (https://kimminich.de)",
+  "author": "Bj\u00f6rn Kimminich <bjoern.kimminich@owasp.org> (https://kimminich.de)",
   "contributors": [
-    "Björn Kimminich",
+    "Bj\u00f6rn Kimminich",
     "Jannik Hollenbach",
     "Aashish683",
     "greenkeeper[bot]",
@@ -48,9 +48,9 @@
     "..."
   ],
   "scripts": {
-    "build": "npm run build:frontend && npm run build:server",
-    "build:frontend": "cd frontend && npm run build",
-    "build:server": "tsc",
+    "build": "node init && npm run build:frontend && npm run build:server",
+    "build:frontend": "node init && cd frontend && npm run build",
+    "build:server": "node init && tsc",
     "cypress:open": "cypress open",
     "cypress:run": "cypress run",
     "postinstall": "cd frontend && npm install && cd .. && npm run build:frontend && (npm run --silent build:server || cd .)",
@@ -61,7 +61,7 @@
     "package:ci": "npm prune --production && npm dedupe && cd frontend && npm prune --production && cd .. && npm run --silent sbom && node scripts/package.mjs",
     "serve": "concurrently --kill-others \"tsx app.ts\" \"cd frontend && npm run start\"",
     "serve:dev": "concurrently --kill-others \"tsx watch app.ts\" \"cd frontend && npm run start\"",
-    "start": "node build/app",
+    "start": "node init && node build/app",
     "test": "npm run test:frontend && npm run test:server && npm run test:api",
     "test:coverage": "npm run test:frontend:coverage && npm run test:server:coverage && npm run test:api:coverage",
     "test:frontend": "cd frontend && npm run test",
